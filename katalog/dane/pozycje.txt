@@ -5,3 +5,4 @@ Matrix;1999;9
 Blade Runner 2049;2017;8
 Parasite;2019;9
 Osada;2023;6
+Nowy początek;2016;9

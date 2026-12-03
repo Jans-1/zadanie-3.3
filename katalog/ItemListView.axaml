@@ -1,7 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="katalog.ItemListView">
-    <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="20" RowSpacing="12">
+    <Grid RowDefinitions="Auto,*,Auto,Auto,Auto" Margin="20" RowSpacing="12">
         <StackPanel Grid.Row="0" Spacing="4">
             <TextBlock Text="Katalog filmów" FontSize="22" FontWeight="SemiBold" />
             <TextBlock Text="Wybierz pozycję z listy, aby przejść do szczegółów." Opacity="0.75" />
@@ -15,6 +15,11 @@
             <Button Name="RefreshButton" Click="OnRefreshClick">Odśwież</Button>
         </StackPanel>
 
-        <TextBlock Grid.Row="3" Name="StatusText" Opacity="0.8" />
+        <StackPanel Grid.Row="3" Spacing="6">
+            <Button Click="OnCountClick">Policz</Button>
+            <TextBlock Name="CountText" />
+        </StackPanel>
+
+        <TextBlock Grid.Row="4" Name="StatusText" Opacity="0.8" />
     </Grid>
 </UserControl>
