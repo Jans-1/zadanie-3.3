@@ -39,6 +39,27 @@ public static class CatalogStorage
         return items;
     }
 
+    public static void AppendItem(CatalogItem item)
+    {
+        var path = ResolveDataPath();
+        var directory = Path.GetDirectoryName(path);
+        if (!string.IsNullOrEmpty(directory))
+            Directory.CreateDirectory(directory);
+
+        var line = $"{item.Title};{item.Year};{item.Rating}{Environment.NewLine}";
+        var prefix = NeedsLeadingNewLine(path) ? Environment.NewLine : string.Empty;
+        File.AppendAllText(path, prefix + line, new UTF8Encoding(false));
+    }
+
+    private static bool NeedsLeadingNewLine(string path)
+    {
+        if (!File.Exists(path))
+            return false;
+
+        var content = File.ReadAllText(path, Encoding.UTF8);
+        return content.Length > 0 && !content.EndsWith('\n');
+    }
+
     private static CatalogItem? ParseLine(string line)
     {
         if (string.IsNullOrWhiteSpace(line))

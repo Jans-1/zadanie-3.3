@@ -10,6 +10,7 @@ public partial class ItemListView : UserControl
     private List<CatalogItem> _items = new();
 
     public event Action<CatalogItem>? DetailsRequested;
+    public event Action? AddRequested;
 
     public ItemListView()
     {
@@ -46,7 +47,7 @@ public partial class ItemListView : UserControl
 
     private void OnAddClick(object? sender, RoutedEventArgs e)
     {
-        StatusText.Text = "Formularz dodawania zostanie dodany w kolejnym kroku.";
+        AddRequested?.Invoke();
     }
 
     private void OnRefreshClick(object? sender, RoutedEventArgs e)

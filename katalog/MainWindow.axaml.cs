@@ -14,6 +14,7 @@ public partial class MainWindow : Window
     {
         var listView = new ItemListView();
         listView.DetailsRequested += ShowDetailsScreen;
+        listView.AddRequested += ShowAddScreen;
         ScreenHost.Content = listView;
     }
 
@@ -22,5 +23,13 @@ public partial class MainWindow : Window
         var detailsView = new ItemDetailsView(item);
         detailsView.BackRequested += ShowListScreen;
         ScreenHost.Content = detailsView;
+    }
+
+    private void ShowAddScreen()
+    {
+        var addView = new AddItemView();
+        addView.ItemSaved += ShowListScreen;
+        addView.CancelRequested += ShowListScreen;
+        ScreenHost.Content = addView;
     }
 }

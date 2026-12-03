@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="katalog.AddItemView">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="20" RowSpacing="16">
+        <StackPanel Grid.Row="0" Spacing="4">
+            <TextBlock Text="Dodaj nową pozycję" FontSize="22" FontWeight="SemiBold" />
+            <TextBlock Text="Wypełnij pola i zapisz wpis do pliku dane/pozycje.txt." Opacity="0.75" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Spacing="12" MaxWidth="420" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Tytuł" />
+                <TextBox Name="TitleInput" Watermark="np. Władca Pierścieni" Width="400" />
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="Rok wydania" />
+                <TextBox Name="YearInput" Watermark="np. 2001" Width="160" HorizontalAlignment="Left" />
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="Ocena (1–10)" />
+                <TextBox Name="RatingInput" Watermark="np. 9" Width="160" HorizontalAlignment="Left" />
+            </StackPanel>
+
+            <TextBlock Name="ErrorText" Foreground="IndianRed" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10">
+            <Button Name="SaveButton" Click="OnSaveClick">Zapisz</Button>
+            <Button Name="CancelButton" Click="OnCancelClick">Anuluj</Button>
+        </StackPanel>
+    </Grid>
+</UserControl>
