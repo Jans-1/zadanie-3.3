@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -7,6 +8,8 @@ namespace katalog;
 public partial class ItemListView : UserControl
 {
     private List<CatalogItem> _items = new();
+
+    public event Action<CatalogItem>? DetailsRequested;
 
     public ItemListView()
     {
@@ -31,13 +34,14 @@ public partial class ItemListView : UserControl
 
     private void OnDetailsClick(object? sender, RoutedEventArgs e)
     {
-        if (ItemsList.SelectedIndex < 0)
+        var index = ItemsList.SelectedIndex;
+        if (index < 0 || index >= _items.Count)
         {
             StatusText.Text = "Wybierz najpierw pozycję z listy.";
             return;
         }
 
-        StatusText.Text = "Ekran szczegółów zostanie dodany w kolejnym kroku.";
+        DetailsRequested?.Invoke(_items[index]);
     }
 
     private void OnAddClick(object? sender, RoutedEventArgs e)

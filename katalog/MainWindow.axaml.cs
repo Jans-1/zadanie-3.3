@@ -12,6 +12,15 @@ public partial class MainWindow : Window
 
     private void ShowListScreen()
     {
-        ScreenHost.Content = new ItemListView();
+        var listView = new ItemListView();
+        listView.DetailsRequested += ShowDetailsScreen;
+        ScreenHost.Content = listView;
+    }
+
+    private void ShowDetailsScreen(CatalogItem item)
+    {
+        var detailsView = new ItemDetailsView(item);
+        detailsView.BackRequested += ShowListScreen;
+        ScreenHost.Content = detailsView;
     }
 }
