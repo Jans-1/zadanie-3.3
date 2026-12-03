@@ -1,0 +1,7 @@
+Diuna;2021;9
+Incepcja;2010;9
+Interstellar;2014;10
+Matrix;1999;9
+Blade Runner 2049;2017;8
+Parasite;2019;9
+Osada;2023;6

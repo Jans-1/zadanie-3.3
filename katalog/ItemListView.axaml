@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="katalog.ItemListView">
+    <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="20" RowSpacing="12">
+        <StackPanel Grid.Row="0" Spacing="4">
+            <TextBlock Text="Katalog filmów" FontSize="22" FontWeight="SemiBold" />
+            <TextBlock Text="Wybierz pozycję z listy, aby przejść do szczegółów." Opacity="0.75" />
+        </StackPanel>
+
+        <ListBox Grid.Row="1" Name="ItemsList" />
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10">
+            <Button Name="DetailsButton" Click="OnDetailsClick">Szczegóły</Button>
+            <Button Name="AddButton" Click="OnAddClick">Dodaj pozycję</Button>
+            <Button Name="RefreshButton" Click="OnRefreshClick">Odśwież</Button>
+        </StackPanel>
+
+        <TextBlock Grid.Row="3" Name="StatusText" Opacity="0.8" />
+    </Grid>
+</UserControl>
